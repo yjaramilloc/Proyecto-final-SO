@@ -1,0 +1,16 @@
+{
+  "listen_host": "0.0.0.0",
+  "listen_port": 9000,
+  "metrics_host": "0.0.0.0",
+  "metrics_port": 8080,
+  "strategy": "least_connections",
+  "tie_slack": 1,
+  "connect_timeout": 3.0,
+  "read_timeout": 15.0,
+  "health_interval": 5.0,
+  "health_timeout": 2.0,
+  "backends": [
+    { "id": "app-java", "host": "127.0.0.1", "port": 9100 },
+    { "id": "app-python", "host": "127.0.0.1", "port": 9101 }
+  ]
+}

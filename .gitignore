@@ -1,0 +1,32 @@
+# Entorno local de pruebas (MariaDB portátil, logs, PIDs)
+.runtime/
+
+# Salidas de compilación Java
+**/out/
+*.class
+
+# Dependencias descargadas
+server-java/lib/*.jar
+!server-java/lib/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Configuración local con credenciales
+.env
+config.local.json
+orchestrator-python/config.json
+*.local
+
+# Logs
+logs/
+*.log
+
+# Editores / sistema
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

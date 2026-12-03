@@ -1,0 +1,27 @@
+[Unit]
+Description=Sistema Bancario - Servidor de aplicacion Java
+Documentation=file:/opt/banco/docs/despliegue-aws.md
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=banco
+Group=banco
+WorkingDirectory=/opt/banco
+EnvironmentFile=/etc/banco/app-java.env
+ExecStart=/usr/bin/java -Dfile.encoding=UTF-8 -Xms128m -Xmx512m -XX:+ExitOnOutOfMemoryError -cp /opt/banco/server-java/out:/opt/banco/server-java/lib/mysql-connector-j-9.7.0.jar AppServer
+Restart=always
+RestartSec=2
+TimeoutStopSec=20
+LimitNOFILE=65535
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+SyslogIdentifier=bank-app-java
+
+[Install]
+WantedBy=multi-user.target
